@@ -15,7 +15,7 @@
       path: "{{ devture_systemd_docker_base_systemd_path }}/{{ mastodon_web_identifier }}.service"
 
 - name: Ensure Mastodon container network does not exist
-  when: mastodon_container_network_deletion_enabled
+  when: mastodon_container_network_deletion_enabled and mastodon_container_network != 'host'
   block:
     - name: Ensure Mastodon container network does not exist via community.docker.docker_network
       when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'
