@@ -90,6 +90,6 @@
     mastodon_restart_necessary: >-
       {{
         mastodon_support_files_result.changed | default(false)
-        or mastodon_systemd_services_result.changed | default(false)
         or mastodon_container_images_pull_result.changed | default(false)
+        or mastodon_systemd_services_result.changed | default(false)
       }}
