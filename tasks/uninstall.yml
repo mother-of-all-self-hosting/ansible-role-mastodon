@@ -22,6 +22,7 @@
       community.docker.docker_network:
         name: "{{ mastodon_container_network }}"
         state: absent
+      register: mastodon_network_deletion_result_ansible_module
 
     - name: Ensure Mastodon container network does not exist via ansible.builtin.command
       when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -29,9 +30,9 @@
         cmd: >-
           {{ devture_systemd_docker_base_host_command_docker }} network rm
           {{ mastodon_container_network }}
-      register: network_deletion_result
-      failed_when: network_deletion_result.rc > 0 and 'not found' not in network_deletion_result.stderr
-      changed_when: mastodon_container_network in network_deletion_result.stdout
+      register: mastodon_network_deletion_result_command
+      changed_when: mastodon_container_network in mastodon_network_deletion_result_command.stdout
+      failed_when: mastodon_network_deletion_result_command.rc != 0 and 'not found' not in mastodon_network_deletion_result_command.stderr
 
 - name: Ensure Mastodon support files do not exist
   ansible.builtin.file:
